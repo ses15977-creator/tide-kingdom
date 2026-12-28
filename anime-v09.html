@@ -80,7 +80,7 @@ function useGLTF(model,clips){
  importedAnimations=clips||[];if(importedAnimations.length){const mixer=new THREE.AnimationMixer(model);importedAction={mixer,actions:importedAnimations.map(c=>mixer.clipAction(c))};importedAction.actions[0].play();}
  importStatus='실제 3D 모델 로딩 완료';document.getElementById('characterStatus').textContent=importStatus;
 }
-const modelUrls=['https://mint.gg/free-3d-models/download/anime-girl-with-sword.glb','https://threejs.org/examples/models/gltf/Michelle.glb'];
+const modelUrls=['https://cdn.mint.gg/owned-artifacts/93e5eec04efe84e374985c01d13d5b647e7f2771d7e48079b854d8dd51552cf3','https://threejs.org/examples/models/gltf/Michelle.glb'];
 const loader=new GLTFLoader();function loadModel(i=0){if(i>=modelUrls.length){importStatus='기본 3D 캐릭터 (외부 모델 차단)';document.getElementById('characterStatus').textContent=importStatus;return;}
 loader.load(modelUrls[i],g=>{try{useGLTF(g.scene,g.animations)}catch(e){loadModel(i+1);}},undefined,()=>loadModel(i+1));}
 loadModel();
