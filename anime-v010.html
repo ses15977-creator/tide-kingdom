@@ -65,6 +65,7 @@ makeLighthouse(29,37);
 for(let i=0;i<55;i++){let z=2+i*2.48,x=(i%2?-1:1)*(9+Math.sin(i*2.3)*6);let grass=cone(scene,x,.12,z,.17,.8,i%2?mats.grass:mats.grass2,5);grass.rotation.z=Math.sin(i)*.3;}
 for(let z of [15,40,69,97,120]){for(let side of [-1,1]){let pole=group(scene,side*6.8,0,z);cylinder(pole,0,1.3,0,.09,.11,2.6,mats.wood2,8);makeLantern(pole,0,2.2,0);}}
 // Distinct harbor landmarks: half-sunken boats, small shrine and visual route markers.
+const extraWorld=[];
 function makeBoat(x,z,sc=1){let b=group(scene,x,-.03,z);b.scale.setScalar(sc);
  let hull=block(b,0,.15,0,2.8,.6,6.3,mats.wood2);hull.rotation.x=.06;
  for(const side of [-1,1])block(b,side*1.32,.47,0,.19,.65,6.4,mats.woodLight);
@@ -143,7 +144,7 @@ const tip=new THREE.Mesh(new THREE.OctahedronGeometry(.25,0),mats.crystal);tip.p
 const enemies=[];
 function makeEnemy(x,z){const root=group(scene,x,0,z);let a=new THREE.Mesh(new THREE.ConeGeometry(.72,1.6,9),mats.enemy);a.rotation.z=Math.PI;a.position.y=1.45;root.add(a);ball(root,0,2.22,0,.6,.62,.5,mats.enemy);for(const sx of [-.26,.26])ball(root,sx,2.25,.49,.12,.16,.08,mats.crystal);const tendrils=[];for(let i=0;i<3;i++){const t=cone(root,Math.sin(i*2.1)*.4,.48,Math.cos(i*2.1)*.3,.21,1.3,mats.enemy);t.rotation.z=Math.sin(i*2.2)*.3;tendrils.push(t);}return {root,x,z,health:3,alive:true,stun:0,hitCD:0,tendrils};}
 for(let i=0;i<7;i++)enemies.push(makeEnemy(i%2?2:-2,29+i*15));
-const effects=[];const extraWorld=[];
+const effects=[];
 function burst(x,y,z,large=false){for(let i=0;i<(large?19:10);i++){const m=new THREE.Mesh(new THREE.SphereGeometry(large?.11:.075,6,5),i%2?mats.glow:mats.crystal);m.position.set(x,y,z);scene.add(m);const a=i*2.399+Math.random()*.4;effects.push({mesh:m,vx:Math.cos(a)*(large?5:3)*Math.random(),vy:2+Math.random()*3,vz:Math.sin(a)*(large?5:3)*Math.random(),life:.55+Math.random()*.5});}}
 let active=false,stTime=0,remaining=180,collected=0,hp=5,angle=0,attackCD=0,bellCD=0,attackPulse=0,bellPulse=0,last=performance.now(),moving=0,invuln=0;
 const keys=new Set(),stick={x:0,y:0};let dragging=false,pointerX=0,showToastUntil=0;
