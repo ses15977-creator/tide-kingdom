@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"/><meta name="theme-color" content="#143b64"/><title>썰물의 왕국 — Anime 3D v0.11</title>
+<html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"/><meta name="theme-color" content="#143b64"/><title>썰물의 왕국 — Anime 3D v0.12</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#112e55;color:#fff;font-family:'Pretendard','Apple SD Gothic Neo',system-ui,sans-serif;touch-action:none}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}#game{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,#65a9e7,#b7e5e7 65%,#b4ccab)}#game canvas{display:block;width:100%;height:100%;touch-action:none}#vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(8,30,58,.30),transparent 25%,transparent 75%,rgba(22,53,95,.12)),radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(8,36,76,.22) 100%)}.hidden{display:none!important}
 #hud{position:absolute;inset:0;pointer-events:none}#hudTop{position:absolute;top:calc(12px + env(safe-area-inset-top));left:16px;right:16px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}#hudTop .hleft,#hudTop .hright{background:linear-gradient(120deg,rgba(14,46,76,.86),rgba(17,59,92,.65));padding:10px 15px;border:1px solid rgba(255,231,180,.53);border-radius:15px;box-shadow:0 5px 19px #16335462;backdrop-filter:blur(8px)}#hudTop .hleft b{font-family:serif;font-size:20px;letter-spacing:.05em}#hudTop .hright{text-align:right;min-width:120px}.minor{font-size:11px;color:#dbf0f7;letter-spacing:.04em}.stats{margin-top:5px;font-size:12px;color:#ffefc6}.clock{font-family:serif;font-weight:800;font-size:25px;color:#ffe7a2}#quest{position:absolute;top:100px;left:16px;width:min(235px,42vw);padding:12px 14px;border:1px solid #f5dcaa65;border-radius:14px;background:#123e64ac;backdrop-filter:blur(8px);box-shadow:0 8px 19px #14294438}.qtitle{font-family:serif;color:#ffdfa1;font-size:16px}.qdesc{color:#eaf6f8;font-size:12px;line-height:1.6;margin-top:5px}#toast{position:absolute;top:23%;width:100%;text-align:center;color:#fff3c2;text-shadow:0 3px 10px #143354;font-weight:700;font-size:18px}#map{position:absolute;right:20px;top:108px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#aad1bdb6,#426881b0);border:3px solid #e5cf9b;box-shadow:0 4px 20px #18395b88;overflow:hidden}#map:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:13px;background:#dbc69e;transform:translateX(-50%)}#map:after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;background:#ffe29b;border:2px solid #254963;border-radius:50%;transform:translate(-50%,-50%)}#mapDot{position:absolute;width:10px;height:10px;background:#fdedca;border:2px solid #335b83;border-radius:50%;left:50%;top:83%;z-index:1;transform:translate(-50%,-50%)}#controls{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;padding:0 clamp(18px,4vw,48px);pointer-events:none}#stickArea{position:relative;width:132px;height:132px;border:2px solid #e7f5f2b3;border-radius:50%;background:radial-gradient(circle,#c7e9e454,#1c668087);box-shadow:inset 0 0 25px #06274666,0 5px 25px #082d5088;pointer-events:auto;touch-action:none}#stickArea:before,#stickArea:after{content:"";position:absolute;top:50%;left:50%;width:72%;height:1px;background:#d9f7ed56;transform:translate(-50%,-50%)}#stickArea:after{transform:translate(-50%,-50%) rotate(90deg)}#stick{position:absolute;left:50%;top:50%;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 27%,#fffbd8,#c5dbe0 55%,#688fa9);border:3px solid #fff2ca;box-shadow:0 4px 14px #152f52a0;transform:translate(-50%,-50%);pointer-events:none}#actions{display:flex;gap:13px;align-items:end;pointer-events:auto}.skill{display:grid;place-content:center;text-align:center;border:2px solid #f3dcac;border-radius:50%;color:#fff8dc;background:linear-gradient(145deg,#447f9dcc,#18496dd9);box-shadow:inset 0 1px 14px #d4ecf255,0 5px 19px #12355e88;text-shadow:0 2px 7px #143a5c;touch-action:none;user-select:none}.skill:active{transform:scale(.95);filter:brightness(1.2)}.skill span{font-size:25px;line-height:1}.skill small{font-size:11px;margin-top:1px}.skill.bell{width:69px;height:69px}.skill.attack{width:91px;height:91px;background:linear-gradient(145deg,#71a6bb,#265080);border-width:3px}#desktop{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:10px;color:#f5f7e3bd;white-space:nowrap;text-shadow:0 2px 8px #153957;pointer-events:none}
@@ -19,7 +19,7 @@
 #footer{background:#0c2e4777;padding:2px 7px;border-radius:8px}
 #combatTip{position:absolute;top:37%;width:100%;text-align:center;pointer-events:none;font-family:serif;font-size:18px;color:#f4e2b0;text-shadow:0 3px 11px #13304d;opacity:0;transition:opacity .2s}
 @media(max-width:700px){#combatTip{font-size:15px}}
-</style></head><body><div id="game"><div id="loading"><strong>썰물의 왕국</strong><small>가라앉은 왕국의 문이 열리고 있습니다...</small></div><div id="vignette"></div><div id="combatTip"></div><div id="flash"></div><div id="hud" class="hidden"><div id="hudTop"><div class="hleft"><b>⚓ 썰물의 왕국</b><div class="stats" id="stats">닻돌 0 / 5 · 체력 ♥♥♥♥♥</div></div><div class="hright"><span class="minor">밀물까지</span><div class="clock" id="clock">03:00</div></div></div><div id="quest"><div class="qtitle">✦ 첫 원정 · 왕국의 심장</div><div class="qdesc" id="objective">푸른 닻돌 다섯 개를 모으고<br>항구로 돌아가세요.</div></div><div id="map"><div id="mapDot"></div></div><div id="toast"></div><div id="controls"><div id="stickArea"><div id="stick"></div></div><div id="actions"><button type="button" class="skill bell" id="bell"><span>✦</span><small>정화의 종</small></button><button type="button" class="skill attack" id="attack"><span>⚔</span><small>작살 공격</small></button></div></div><div id="desktop">이동 WASD · Shift 달리기 · 시점 드래그 · J 공격 · K 종 · 모바일 터치 지원</div></div><div id="overlay"><div id="cover"><div id="eyebrow">THE KINGDOM OF EBB TIDE · ANIME 3D v0.11</div><h1 id="headline">썰물의 왕국</h1><p id="subtitle">바다가 물러나면, 잠들었던 왕국이 깨어난다.<br>빛나는 닻돌을 찾아 항구로 돌아오는 3D 원정을 시작하세요.</p><button id="start">✦ 원정 시작하기</button><div id="caption">3D 애니메이션 · 살아있는 항구 · 침몰한 성읍 · 물속성 전투</div></div><div id="screenBadge">ANIME FANTASY · VISUAL PLAYTEST</div></div><div id="characterStatus" style="position:absolute;bottom:28px;right:14px;color:#f7e7bc;font-size:10px;text-shadow:0 2px 5px #092d55;z-index:5;pointer-events:none">캐릭터 모델 불러오는 중</div><div id="footer">v0.11 · 스타일화 3D 아트 테스트 / 정식 3D 에셋 제작 전</div></div>
+</style></head><body><div id="game"><div id="loading"><strong>썰물의 왕국</strong><small>가라앉은 왕국의 문이 열리고 있습니다...</small></div><div id="vignette"></div><div id="combatTip"></div><div id="flash"></div><div id="hud" class="hidden"><div id="hudTop"><div class="hleft"><b>⚓ 썰물의 왕국</b><div class="stats" id="stats">닻돌 0 / 5 · 체력 ♥♥♥♥♥</div></div><div class="hright"><span class="minor">밀물까지</span><div class="clock" id="clock">03:00</div></div></div><div id="quest"><div class="qtitle">✦ 첫 원정 · 왕국의 심장</div><div class="qdesc" id="objective">푸른 닻돌 다섯 개를 모으고<br>항구로 돌아가세요.</div></div><div id="map"><div id="mapDot"></div></div><div id="toast"></div><div id="controls"><div id="stickArea"><div id="stick"></div></div><div id="actions"><button type="button" class="skill bell" id="bell"><span>✦</span><small>정화의 종</small></button><button type="button" class="skill attack" id="attack"><span>⚔</span><small>작살 공격</small></button></div></div><div id="desktop">이동 WASD · Shift 달리기 · 시점 드래그 · J 공격 · K 종 · 모바일 터치 지원</div></div><div id="overlay"><div id="cover"><div id="eyebrow">THE KINGDOM OF EBB TIDE · ANIME 3D v0.12</div><h1 id="headline">썰물의 왕국</h1><p id="subtitle">바다가 물러나면, 잠들었던 왕국이 깨어난다.<br>빛나는 닻돌을 찾아 항구로 돌아오는 3D 원정을 시작하세요.</p><button id="start">✦ 원정 시작하기</button><div id="caption">캐릭터 동작 보정 · 애니풍 항구 · 잠긴 성읍 · 물속성 전투</div></div><div id="screenBadge">ANIME FANTASY · VISUAL PLAYTEST</div></div><div id="characterStatus" style="position:absolute;bottom:28px;right:14px;color:#f7e7bc;font-size:10px;text-shadow:0 2px 5px #092d55;z-index:5;pointer-events:none">캐릭터 모델 불러오는 중</div><div id="footer">v0.12 · 스타일화 3D 아트 테스트 / 정식 3D 에셋 제작 전</div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -74,7 +74,7 @@ cylinder(root,0,11.0,0,3.4,2.8,.38,mats.roof,12);cone(root,0,12.3,0,3.4,2.3,mats
 ball(root,0,9.7,0,1.15,1.15,1.15,new THREE.MeshBasicMaterial({color:0xffefaa}));
 root.add(new THREE.PointLight(0xffda96,10,38));return root;}
 makeLighthouse(29,37);
-for(let i=0;i<55;i++){let z=2+i*2.48,x=(i%2?-1:1)*(9+Math.sin(i*2.3)*6);let grass=cone(scene,x,.12,z,.17,.8,i%2?mats.grass:mats.grass2,5);grass.rotation.z=Math.sin(i)*.3;}
+for(let i=0;i<55;i++){let z=2+i*2.48,x=(i%2?-1:1)*(14+Math.sin(i*2.3)*2.5);let grass=cone(scene,x,.12,z,.17,.8,i%2?mats.grass:mats.grass2,5);grass.rotation.z=Math.sin(i)*.3;}
 for(let z of [15,40,69,97,120]){for(let side of [-1,1]){let pole=group(scene,side*6.8,0,z);cylinder(pole,0,1.3,0,.09,.11,2.6,mats.wood2,8);makeLantern(pole,0,2.2,0);}}
 // Distinct harbor landmarks: half-sunken boats, small shrine and visual route markers.
 const extraWorld=[];
@@ -107,13 +107,44 @@ const stones=[{x:-2,z:21},{x:2.3,z:40},{x:-2,z:68},{x:2.5,z:94},{x:0,z:128}].map
 const hero=group(scene,0,0,4),char=group(hero);
 let importedHero=null, importedAnimations=null, importedAction=null, importStatus='캐릭터 모델 불러오는 중';
 const heroPivot=group(hero);
+let fallbackRig=null;
+function prepareFallbackRig(model){
+ const bones=[];model.traverse(o=>{if(o.isBone)bones.push(o)});
+ if(bones.length){
+   const groups={
+     leftLeg:bones.find(b=>/left.*(upperleg|thigh|leg)|^(l_?thigh|l_?upperleg)/i.test(b.name)),
+     rightLeg:bones.find(b=>/right.*(upperleg|thigh|leg)|^(r_?thigh|r_?upperleg)/i.test(b.name)),
+     leftArm:bones.find(b=>/left.*(upperarm|shoulder|arm)|^(l_?upperarm|l_?arm)/i.test(b.name)),
+     rightArm:bones.find(b=>/right.*(upperarm|shoulder|arm)|^(r_?upperarm|r_?arm)/i.test(b.name)),
+     spine:bones.find(b=>/spine|chest/i.test(b.name))
+   };
+   fallbackRig={groups,base:new Map(Object.values(groups).filter(Boolean).map(b=>[b,b.rotation.clone()])),hasBones:true};
+ }else{fallbackRig={groups:{},base:new Map(),hasBones:false};}
+ return fallbackRig;
+}
+function animateFallback(t,dt,walking,attacking){
+ if(!importedHero||importedAnimations?.length)return;
+ const a=walking*(keys.has('ShiftLeft')?1.28:1);
+ const step=Math.sin(t*(walking>.1?12.8:2.7))*a;
+ heroPivot.position.y=Math.abs(step)*.075+(walking<.08?Math.sin(t*2.2)*.026:0);
+ heroPivot.rotation.z=Math.sin(t*5.7)*.022*a+(attacking?Math.sin(t*19)*.11:0);
+ heroPivot.rotation.x=attacking?-.20:Math.sin(t*3)*.012;
+ heroPivot.rotation.y=char.rotation.y+(attacking?Math.sin(t*17)*.16:Math.sin(t*8)*.016*a);
+ if(!fallbackRig)return;
+ const g=fallbackRig.groups,base=fallbackRig.base;
+ function set(node,axis,v){if(!node)return;node.rotation[axis]=base.get(node)[axis]+v;}
+ set(g.leftLeg,'x',step*.48);set(g.rightLeg,'x',-step*.48);
+ set(g.leftArm,'x',-step*.21);set(g.rightArm,'x',attacking?-1.03:step*.21);
+ set(g.spine,'z',Math.sin(t*6.3)*.018*a);
+}
+
 function useGLTF(model,clips){
  const bounds=new THREE.Box3().setFromObject(model),dims=new THREE.Vector3();bounds.getSize(dims);
  if(!dims.y||!Number.isFinite(dims.y))throw Error('Invalid model dimensions');
  const heightScale=3.45/dims.y;model.scale.setScalar(heightScale);
  model.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(model),center=new THREE.Vector3();b2.getCenter(center);
  model.position.x-=center.x;model.position.z-=center.z;model.position.y-=b2.min.y;
- heroPivot.add(model);importedHero=model;char.visible=false;
+ heroPivot.add(model);importedHero=model;char.visible=false;prepareFallbackRig(model);
  importedAnimations=clips||[];
  if(importedAnimations.length){
   const mixer=new THREE.AnimationMixer(model);
@@ -125,7 +156,7 @@ function useGLTF(model,clips){
   if(idle){idle.reset().play();importedAction.current=idle;}
  }
 
- importStatus='3D 캐릭터 적용 · 애니메이션 '+(importedAnimations?.length||0)+'개';document.getElementById('characterStatus').textContent=importStatus;
+ importStatus=(importedAnimations?.length?'3D 캐릭터 · 전용 애니메이션 '+importedAnimations.length+'개':'3D 캐릭터 · 동작 보정 모드 적용');document.getElementById('characterStatus').textContent=importStatus;
 }
 const modelUrls=['https://cdn.mint.gg/owned-artifacts/93e5eec04efe84e374985c01d13d5b647e7f2771d7e48079b854d8dd51552cf3','https://threejs.org/examples/models/gltf/Michelle.glb'];
 const loader=new GLTFLoader();function loadModel(i=0){if(i>=modelUrls.length){importStatus='기본 3D 캐릭터 (외부 모델 차단)';document.getElementById('characterStatus').textContent=importStatus;return;}
@@ -184,10 +215,10 @@ function update(dt,t){
  for(const s of stones){if(!s.got){s.gem.rotation.y+=dt*1.8;s.root.position.y=.12+Math.sin(t*2+s.root.position.z)*.14;s.glow.material.opacity=.47+Math.sin(t*3+s.root.position.z)*.12;}}waterMesh.position.y=-.38+Math.sin(t*.9)*.08+(180-remaining)*.0033;waterMaterial.opacity=.64+Math.sin(t*.6)*.03;for(const landmark of extraWorld){if(landmark.spin){landmark.root.rotation.y+=dt*.7;}else{landmark.root.position.y=landmark.baseY+Math.sin(t*1.2+landmark.seed)*.11;}}for(const ef of effects){ef.life-=dt;ef.mesh.position.x+=ef.vx*dt;ef.mesh.position.y+=ef.vy*dt;ef.mesh.position.z+=ef.vz*dt;ef.vy-=8*dt;ef.mesh.scale.setScalar(Math.max(0,ef.life));}for(let i=effects.length-1;i>=0;i--)if(effects[i].life<=0){scene.remove(effects[i].mesh);effects[i].mesh.geometry.dispose();effects.splice(i,1);}
 if(active){remaining=Math.max(0,remaining-dt);invuln=Math.max(0,invuln-dt);attackCD=Math.max(0,attackCD-dt);bellCD=Math.max(0,bellCD-dt);attackPulse=Math.max(0,attackPulse-dt);bellPulse=Math.max(0,bellPulse-dt);if(remaining<=0||hp<=0)finish(false);
 let forward=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-stick.y,side=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)+stick.x;
-const len=Math.hypot(forward,side),speed=keys.has('ShiftLeft')?11.2:8.5;if(len>.08){forward/=Math.max(1,len);side/=Math.max(1,len);const dx=Math.sin(angle)*forward+Math.cos(angle)*side,dz=Math.cos(angle)*forward-Math.sin(angle)*side;hero.position.x=THREE.MathUtils.clamp(hero.position.x+dx*speed*dt,-5.2,5.2);hero.position.z=THREE.MathUtils.clamp(hero.position.z+dz*speed*dt,0,139);char.rotation.y=THREE.MathUtils.lerp(char.rotation.y,Math.atan2(dx,dz)-angle,Math.min(1,dt*10));moving=Math.min(1,moving+dt*6);}else{char.rotation.y=THREE.MathUtils.lerp(char.rotation.y,0,dt*3);moving=Math.max(0,moving-dt*6);}
+const len=Math.hypot(forward,side),speed=keys.has('ShiftLeft')?11.2:8.5;if(len>.08){forward/=Math.max(1,len);side/=Math.max(1,len);const dx=Math.sin(angle)*forward+Math.cos(angle)*side,dz=Math.cos(angle)*forward-Math.sin(angle)*side;hero.position.x=THREE.MathUtils.clamp(hero.position.x+dx*speed*dt,-5.2,5.2);hero.position.z=THREE.MathUtils.clamp(hero.position.z+dz*speed*dt,0,139);char.rotation.y=THREE.MathUtils.lerp(char.rotation.y,Math.atan2(dx,dz)-angle,Math.min(1,dt*11));moving=Math.min(1,moving+dt*6);}else{char.rotation.y=THREE.MathUtils.lerp(char.rotation.y,0,dt*3);moving=Math.max(0,moving-dt*6);}
 hero.rotation.y=angle;
 if(importedHero){
- heroPivot.rotation.y=char.rotation.y;heroPivot.position.y=Math.abs(Math.sin(t*12))*moving*.04;
+ heroPivot.rotation.y=char.rotation.y;animateFallback(t,dt,moving,attackPulse>0);
  if(importedAction){
   const {idle,run}=importedAction;
   const target=(moving>.18&&run&&run!==idle)?run:idle;
